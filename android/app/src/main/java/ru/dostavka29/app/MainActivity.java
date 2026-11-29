@@ -16,6 +16,8 @@ import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.SslErrorHandler;
+import android.net.http.SslError;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -168,9 +170,16 @@ public class MainActivity extends Activity {
             @Override
             public void onReceivedHttpError(WebView view, WebResourceRequest request, android.webkit.WebResourceResponse response) {
                 super.onReceivedHttpError(view, request, response);
-                if (request != null && request.isForMainFrame() && response != null && response.getStatusCode() >= 500) {
-                    showLoadError("Сайт временно не отвечает (HTTP " + response.getStatusCode() + "). Попробуйте позже.");
+                if (request != null && request.isForMainFrame() && response != null && response.getStatusCode() >= 400) {
+                    showLoadError("Сайт вернул ошибку HTTP " + response.getStatusCode() + ". Проверьте доступность страницы и настройки сервера.");
                 }
+            }
+
+            @Override
+            public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
+                handler.cancel();
+                String detail = error == null ? "не удалось проверить сертификат" : error.toString();
+                showLoadError("Ошибка защищённого соединения: " + detail + ". Проверьте дату и время телефона и SSL-сертификат сайта.");
             }
         });
 
