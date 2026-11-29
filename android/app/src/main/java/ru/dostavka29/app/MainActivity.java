@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         String base = BuildConfig.BASE_URL;
         if (base == null || base.isEmpty() || base.contains("example.com")) {
-            base = "https://example.com";
+            base = "https://pai-domen.ru";
         }
         Uri baseUri = Uri.parse(base);
         appHost = baseUri.getHost() == null ? "" : baseUri.getHost();
