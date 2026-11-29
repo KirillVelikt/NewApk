@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
 
         String base = BuildConfig.BASE_URL;
         if (base == null || base.trim().isEmpty() || base.contains("example.com")) {
-            base = "https://pai-domen.ru";
+            base = "https://www.pai-domen.ru";
         }
         Uri baseUri = Uri.parse(base);
         appHost = normalizeHost(baseUri.getHost());
