@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' }
+
+def configuredBaseUrl = providers.gradleProperty('BASE_URL').orElse('https://example.com').get().trim().replaceAll('/+$','')
+
+android {
+    namespace 'ru.dostavka29.app'
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        buildConfigField 'String', 'BASE_URL', '"' + configuredBaseUrl + '"'
+    }
+
+    flavorDimensions += 'audience'
+    productFlavors {
+        buyer {
+            dimension 'audience'
+            applicationId 'ru.dostavka29.buyer'
+            resValue 'string', 'app_name', 'Доставка 29'
+            buildConfigField 'String', 'APP_MODE', '"buyer"'
+        }
+        courier {
+            dimension 'audience'
+            applicationId 'ru.dostavka29.courier'
+            resValue 'string', 'app_name', 'Курьер 29'
+            buildConfigField 'String', 'APP_MODE', '"courier"'
+        }
+    }
+
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies { }
