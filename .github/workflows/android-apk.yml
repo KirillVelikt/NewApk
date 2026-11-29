@@ -1,11 +1,17 @@
 name: Build Android WebView apps
 
 on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
   workflow_dispatch:
     inputs:
       base_url:
-        description: 'HTTPS URL of the deployed Доставка 29 website, for example https://dostavka29.ru'
-        required: true
+        description: 'HTTPS URL of the deployed Доставка 29 website'
+        required: false
+        default: 'https://example.com'
         type: string
 
 permissions:
@@ -25,7 +31,7 @@ jobs:
       - name: Validate website URL
         shell: bash
         env:
-          BASE_URL: ${{ inputs.base_url }}
+          BASE_URL: ${{ inputs.base_url || vars.DOSTAVKA29_BASE_URL || 'https://example.com' }}
         run: |
           URL="$BASE_URL"
           if [[ ! "$URL" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?(/.*)?$ ]]; then
