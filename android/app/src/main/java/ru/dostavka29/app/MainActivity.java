@@ -85,7 +85,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        String target = BuildConfig.APP_MODE.equals("courier") ? "/login.php" : "/";
+        String target = BuildConfig.APP_MODE.equals("courier") ? "/login.php?next=courier/index.php" : "/";
         webView.loadUrl(base.replaceAll("/+$", "") + target);
     }
 
