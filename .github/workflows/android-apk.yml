@@ -47,6 +47,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install Android SDK components
         run: sdkmanager "platforms;android-${ANDROID_COMPILE_SDK}" "build-tools;${ANDROID_BUILD_TOOLS}"
@@ -59,7 +61,7 @@ jobs:
       - name: Build buyer and courier APKs
         working-directory: android
         env:
-          BASE_URL: ${{ inputs.base_url }}
+          BASE_URL: ${{ inputs.base_url || vars.DOSTAVKA29_BASE_URL || 'https://example.com' }}
         run: gradle assembleBuyerDebug assembleCourierDebug -PBASE_URL="$BASE_URL"
 
       - name: Upload APK artifacts
