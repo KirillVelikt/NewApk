@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 
-def configuredBaseUrl = providers.gradleProperty('BASE_URL').orElse('https://pai-domen.ru').get().trim().replaceAll('/+$','')
+def configuredBaseUrl = providers.gradleProperty('BASE_URL').orElse('https://www.pai-domen.ru').get().trim().replaceAll('/+$','')
 
 android {
     namespace 'ru.dostavka29.app'
