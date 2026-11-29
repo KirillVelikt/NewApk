@@ -11,7 +11,7 @@ on:
       base_url:
         description: 'HTTPS URL of the deployed Доставка 29 website'
         required: false
-        default: 'https://example.com'
+        default: 'https://pai-domen.ru'
         type: string
 
 permissions:
@@ -31,7 +31,7 @@ jobs:
       - name: Validate website URL
         shell: bash
         env:
-          BASE_URL: ${{ inputs.base_url || vars.DOSTAVKA29_BASE_URL || 'https://example.com' }}
+          BASE_URL: ${{ inputs.base_url || vars.DOSTAVKA29_BASE_URL || 'https://pai-domen.ru' }}
         run: |
           URL="$BASE_URL"
           if [[ ! "$URL" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?(/.*)?$ ]]; then
@@ -61,7 +61,7 @@ jobs:
       - name: Build buyer and courier APKs
         working-directory: android
         env:
-          BASE_URL: ${{ inputs.base_url || vars.DOSTAVKA29_BASE_URL || 'https://example.com' }}
+          BASE_URL: ${{ inputs.base_url || vars.DOSTAVKA29_BASE_URL || 'https://pai-domen.ru' }}
         run: gradle assembleBuyerDebug assembleCourierDebug -PBASE_URL="$BASE_URL"
 
       - name: Upload APK artifacts
