@@ -1,0 +1,43 @@
+name: Build Velik AI Android APK
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: 'HTTPS URL сайта Velik AI (пусто = proverka29.ru)'
+        required: false
+        type: string
+  push:
+    paths:
+      - 'VelikAI-Android/android/**'
+      - '.github/workflows/velik-ai-android.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Resolve server URL
+        id: config
+        env:
+          INPUT_URL: ${{ inputs.server_url }}
+        run: |
+          URL="$INPUT_URL"
+          if [ -z "$URL" ]; then URL="https://proverka29.ru/velik-ai/"; fi
+          case "$URL" in https://*) ;; *) echo 'Server URL must use HTTPS.'; exit 1 ;; esac
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build debug APK
+        working-directory: VelikAI-Android/android
+        run: gradle assembleDebug -PvelikServerUrl='${{ steps.config.outputs.url }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: velik-ai-debug-apk
+          path: VelikAI-Android/android/app/build/outputs/apk/debug/app-debug.apk
